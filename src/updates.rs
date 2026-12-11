@@ -18,7 +18,7 @@ use serde_json::{Value, json};
 use std::sync::{LazyLock, RwLock};
 use std::time::Duration;
 
-const RELEASES: &str = "https://api.github.com/repos/WolfcastleDE/flowwolf/releases?per_page=30";
+const RELEASES: &str = "https://api.github.com/repos/WolfscastleDE/flowwolf/releases?per_page=30";
 const CURRENT: &str = env!("CARGO_PKG_VERSION");
 
 /// Last check: newer releases (newest first), when it ran and the error if it failed.
@@ -113,7 +113,7 @@ fn status(u: &User) -> Value {
         "canCheck": manage,
         "howTo": {
             "docker": "docker compose pull && docker compose up -d",
-            "binary": "Download the new release from https://github.com/WolfcastleDE/flowwolf/releases, replace the flowwolf binary and restart it.",
+            "binary": "Download the new release from https://github.com/WolfscastleDE/flowwolf/releases, replace the flowwolf binary and restart it.",
         },
     })
 }
@@ -138,7 +138,7 @@ pub async fn install(State(app): State<AppState>, Extension(u): Extension<User>)
     let latest = STATE.read().unwrap()["releases"][0]["version"].clone();
     // Deploy hooks (Dokploy, …) expect a GitHub push for the app's branch; the extra fields say what and who.
     let branch = env(&["FLOWWOLF_UPDATE_BRANCH"]).unwrap_or_else(|| "main".into());
-    let body = json!({"ref": format!("refs/heads/{branch}"), "repository": {"full_name": "WolfcastleDE/flowwolf"},
+    let body = json!({"ref": format!("refs/heads/{branch}"), "repository": {"full_name": "WolfscastleDE/flowwolf"},
                       "source": "flowwolf", "from": CURRENT, "to": latest, "requestedBy": u.email});
     let mut rb = app.http.post(&hook).header("x-github-event", "push").json(&body);
     if let Some(t) = env(&["FLOWWOLF_UPDATE_WEBHOOK_TOKEN"]) {

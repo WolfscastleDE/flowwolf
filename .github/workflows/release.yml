@@ -11,8 +11,8 @@ permissions:
   packages: write
 
 env:
-  # Image names must be lowercase (the organisation is WolfcastleDE).
-  IMAGE: ghcr.io/wolfcastlede/flowwolf
+  # Image names must be lowercase (the organisation is WolfscastleDE).
+  IMAGE: ghcr.io/wolfscastlede/flowwolf
 
 jobs:
   image:
@@ -135,7 +135,7 @@ jobs:
           ### Run it
 
           \`\`\`bash
-          docker run -d -p 5678:5678 -v flowwolf_data:/data ghcr.io/wolfcastlede/flowwolf:${version}
+          docker run -d -p 5678:5678 -v flowwolf_data:/data ghcr.io/wolfscastlede/flowwolf:${version}
           \`\`\`
 
           Or download \`docker-compose.yml\` from this release and run \`docker compose up -d\`.

@@ -4,8 +4,8 @@ version = "0.2.0"
 edition = "2024"
 description = "Fast, lightweight workflow automation compatible with n8n workflows"
 license-file = "LICENSE"
-repository = "https://github.com/WolfcastleDE/flowwolf"
-homepage = "https://github.com/WolfcastleDE/flowwolf"
+repository = "https://github.com/WolfscastleDE/flowwolf"
+homepage = "https://github.com/WolfscastleDE/flowwolf"
 
 [features]
 default = ["git-ssh"]
