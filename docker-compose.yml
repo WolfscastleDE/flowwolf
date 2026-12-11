@@ -1,8 +1,8 @@
 # Production setup: pulls the released image. For a local build use
-#   docker build -t ghcr.io/wolfcastlede/flowwolf:latest .
+#   docker build -t ghcr.io/wolfscastlede/flowwolf:latest .
 services:
   flowwolf:
-    image: ghcr.io/wolfcastlede/flowwolf:latest
+    image: ghcr.io/wolfscastlede/flowwolf:latest
     restart: unless-stopped
     ports:
       - "5678:5678"
@@ -25,7 +25,7 @@ services:
 
   # Optional queue mode: set EXECUTIONS_MODE=queue on the main service and start workers:
   # worker:
-  #   image: ghcr.io/wolfcastlede/flowwolf:latest
+  #   image: ghcr.io/wolfscastlede/flowwolf:latest
   #   command: ["worker"]
   #   restart: unless-stopped
   #   environment:
